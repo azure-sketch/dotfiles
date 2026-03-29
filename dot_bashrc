@@ -21,7 +21,8 @@ __prompt_command() {
 PROMPT_COMMAND=__prompt_command
 
 # editor
-export EDITOR=vim
+export VISUAL=nano
+export EDITOR=nano
 
 # function
 ## ディレクトリを作成してそこに移動
