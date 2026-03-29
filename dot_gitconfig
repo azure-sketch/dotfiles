@@ -13,5 +13,4 @@
 	prune = true
 [user]
 	name = azure-sketch
-[include]
-	path = ~/.gitconfig.local
+	email = 219801530+azure-sketch@users.noreply.github.com
