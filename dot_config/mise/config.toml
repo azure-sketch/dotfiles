@@ -1,0 +1,5 @@
+[tools]
+"aqua:cli/cli" = "latest"
+"aqua:jesseduffield/lazygit" = "latest"
+node = "22.17.1"
+"npm:pnpm" = "latest"

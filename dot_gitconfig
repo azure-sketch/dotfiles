@@ -1,0 +1,17 @@
+[alias]
+	ci = commit
+	st = status
+	br = branch
+	co = checkout
+[color]
+	ui = true
+[core]
+	autocrlf = input
+	editor = vim
+	symlinks = true
+[fetch]
+	prune = true
+[user]
+	name = azure-sketch
+[include]
+	path = ~/.gitconfig.local
