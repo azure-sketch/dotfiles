@@ -1,0 +1,18 @@
+# 表示
+set linenumbers          # 行番号表示
+set softwrap             # 長い行を折り返し表示
+set tabsize 2            # タブ幅
+set tabstospaces         # タブをスペースに変換
+
+# 編集支援
+set autoindent           # 自動インデント
+set smarthome            # Homeキーで行頭/非空白文字を切り替え
+set atblanks             # 空白位置で行を折り返す
+set mouse                # マウスクリックでカーソル移動
+
+# バックアップ・保存
+set trimblanks           # 末尾空白を保存時に自動削除
+set zap                  # Delete/Backspaceキーで選択範囲を削除
+
+# シンタックスハイライト（同梱の定義を全て有効化）
+include "C:/Program Files/Git/usr/share/nano/*.nanorc"
