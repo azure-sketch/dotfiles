@@ -7,7 +7,7 @@
 	ui = true
 [core]
 	autocrlf = input
-	editor = vim
+	editor = nano
 	symlinks = true
 [fetch]
 	prune = true
