@@ -3,3 +3,4 @@
 "aqua:jesseduffield/lazygit" = "latest"
 node = "24"
 "npm:pnpm" = "latest"
+pnpm = "latest"

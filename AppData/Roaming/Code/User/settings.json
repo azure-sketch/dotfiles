@@ -1,0 +1,200 @@
+{
+  "[csv]": {
+    "editor.wordWrap": "off"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+  },
+  "[rust]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeLinkDefinitions": "always"
+    }
+  },
+  "[tsv]": {
+    "editor.insertSpaces": false,
+    "editor.wordWrap": "off"
+  },
+  "biome.suggestInstallingGlobally": false,
+  "debug.inlineValues": "on",
+  "debug.internalConsoleOptions": "openOnSessionStart",
+  "debug.openDebug": "openOnSessionStart",
+  "diffEditor.experimental.useTrueInlineView": true,
+  "editor.accessibilitySupport": "off",
+  "editor.codeLens": false,
+  "editor.copyWithSyntaxHighlighting": false,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "explicit",
+  "editor.defaultColorDecorators": "auto",
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.fontFamily": "Hack Nerd Font, 'Courier New', monospace",
+  "editor.fontSize": 15,
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnType": true,
+  "editor.hover.enabled": "on",
+  "editor.linkedEditing": true,
+  "editor.minimap.enabled": false,
+  "editor.occurrencesHighlight": "off",
+  "editor.parameterHints.enabled": false,
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "editor.renderControlCharacters": true,
+  "editor.renderLineHighlight": "all",
+  "editor.renderWhitespace": "all",
+  "editor.selectionHighlight": true,
+  "editor.showFoldingControls": "always",
+  "editor.snippetSuggestions": "top",
+  "editor.tabSize": 2,
+  "editor.wordSegmenterLocales": [
+    "ja"
+  ],
+  "editor.wordSeparators": "`~!@#$%^&*()-=+[{]}\\|;:'\",.<>/?　、。！？「」【】『』（）",
+  "editor.wordWrap": "on",
+  "editor.wrappingIndent": "indent",
+  "emmet.showSuggestionsAsSnippets": true,
+  "emmet.triggerExpansionOnTab": true,
+  "emmet.variables": {
+    "lang": "ja"
+  },
+  "eslint.validate": [
+    "javascript",
+    "typescript"
+  ],
+  "explorer.compactFolders": false,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.fileNesting.patterns": {
+    "*.db": "${capture}.${extname}-*",
+    "*.db3": "${capture}.${extname}-*",
+    "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+    "*.jsx": "${capture}.js",
+    "*.s3db": "${capture}.${extname}-*",
+    "*.sdb": "${capture}.${extname}-*",
+    "*.sqlite": "${capture}.${extname}-*",
+    "*.sqlite3": "${capture}.${extname}-*",
+    "*.ts": "${capture}.js",
+    "*.tsx": "${capture}.ts",
+    "Cargo.toml": "Cargo.lock",
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, bun.lock",
+    "tsconfig.json": "tsconfig.*.json"
+  },
+  "explorer.incrementalNaming": "smart",
+  "extensions.ignoreRecommendations": true,
+  "files.associations": {},
+  "files.autoGuessEncoding": true,
+  "files.autoSave": "onFocusChange",
+  "files.eol": "\n",
+  "files.exclude": {},
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "files.watcherExclude": {
+    "**/.pnpm/**": true,
+    "**/.turbo/**": true,
+    "**/dist/**": true,
+    "**/node_modules/**": true
+  },
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "github.copilot.enable": {
+    "*": false,
+    "astro": false,
+    "markdown": false,
+    "plaintext": false,
+    "scminput": false
+  },
+  "html-to-css-autocompletion.triggerCharacters": true,
+  "html.autoClosingTags": true,
+  "js/ts.autoClosingTags.enabled": true,
+  "js/ts.suggest.paths": true,
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "json.schemaDownload.trustedDomains": {
+    "https://biomejs.dev": true,
+    "https://json-schema.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://raw.githubusercontent.com/": true,
+    "https://schemastore.azurewebsites.net/": true,
+    "https://www.schemastore.org/": true
+  },
+  "lldb.suppressUpdateNotifications": true,
+  "markdown.extension.tableFormatter.delimiterRowNoPadding": true,
+  "markdown.extension.tableFormatter.enabled": true,
+  "markdown.extension.tableFormatter.normalizeIndentation": true,
+  "redhat.telemetry.enabled": true,
+  "search.exclude": {
+    "**/.pnpm/**": true,
+    "**/dist/**": true,
+    "**/node_modules/**": true
+  },
+  "search.showLineNumbers": true,
+  "security.workspace.trust.enabled": false,
+  "svelte.enable-ts-plugin": true,
+  "tailwindCSS.experimental.classRegex": [
+    "tv\\(([^)(]*(?:\\([^)(]*(?:\\([^)(]*(?:\\([^)(]*\\)[^)(]*)*\\)[^)(]*)*\\)[^)(]*)*)\\)"
+  ],
+  "terminal.integrated.copyOnSelection": true,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.enableImages": true,
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "terminal.integrated.smoothScrolling": true,
+  "todo-tree.general.tags": [
+    "TODO",
+    "FIXME",
+    "NOTE",
+    "REVIEW",
+    "HACK"
+  ],
+  "todo-tree.highlights.customHighlight": {
+    "FIXME": {
+      "foreground": "#ff0",
+      "icon": "flame",
+      "iconColour": "#ff0"
+    },
+    "HACK": {
+      "foreground": "#800080",
+      "icon": "flame",
+      "iconColour": "#800080"
+    },
+    "NOTE": {
+      "foreground": "#00bfff",
+      "icon": "paintbrush",
+      "iconColour": "#00bfff"
+    },
+    "REVIEW": {
+      "foreground": "#008000",
+      "icon": "plus-circle",
+      "iconColour": "#008000"
+    },
+    "TODO": {
+      "foreground": "#ffa500",
+      "icon": "check-circle-fill",
+      "iconColour": "#ffa500"
+    }
+  },
+  "todo-tree.highlights.defaultHighlight": {
+    "gutterIcon": true
+  },
+  "update.showReleaseNotes": false,
+  "workbench.colorCustomizations": {
+    "editor.findMatchHighlightBackground": "#ff6f6f10",
+    "editor.findMatchHighlightBorder": "#ff6f6f55",
+    "editorBracketHighlight.foreground1": "#ffd700",
+    "editorBracketHighlight.foreground2": "#9370db",
+    "editorBracketHighlight.foreground3": "#adff2f",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#ff0000"
+  },
+  "workbench.editor.tabSizing": "shrink",
+  "workbench.editor.wrapTabs": true,
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.startupEditor": "none",
+  "js/ts.experimental.useTsgo": true
+}
