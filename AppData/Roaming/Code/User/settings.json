@@ -196,5 +196,42 @@
   "workbench.iconTheme": "material-icon-theme",
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "workbench.startupEditor": "none",
-  "js/ts.experimental.useTsgo": true
+  "js/ts.experimental.useTsgo": true,
+  "better-todo-tree.general.tags": [
+    "TODO",
+    "FIXME",
+    "NOTE",
+    "REVIEW",
+    "HACK"
+  ],
+  "better-todo-tree.highlights.customHighlight": {
+    "FIXME": {
+      "foreground": "#ff0",
+      "icon": "flame",
+      "iconColour": "#ff0"
+    },
+    "HACK": {
+      "foreground": "#800080",
+      "icon": "flame",
+      "iconColour": "#800080"
+    },
+    "NOTE": {
+      "foreground": "#00bfff",
+      "icon": "paintbrush",
+      "iconColour": "#00bfff"
+    },
+    "REVIEW": {
+      "foreground": "#008000",
+      "icon": "plus-circle",
+      "iconColour": "#008000"
+    },
+    "TODO": {
+      "foreground": "#ffa500",
+      "icon": "check-circle-fill",
+      "iconColour": "#ffa500"
+    }
+  },
+  "better-todo-tree.highlights.defaultHighlight": {
+    "gutterIcon": true
+  }
 }
