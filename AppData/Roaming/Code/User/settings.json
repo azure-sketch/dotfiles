@@ -11,7 +11,9 @@
   "[rust]": {
     "editor.codeActionsOnSave": {
       "source.organizeLinkDefinitions": "always"
-    }
+    },
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.formatOnSave": true
   },
   "[tsv]": {
     "editor.insertSpaces": false,
@@ -127,6 +129,7 @@
   "markdown.extension.tableFormatter.enabled": true,
   "markdown.extension.tableFormatter.normalizeIndentation": true,
   "redhat.telemetry.enabled": true,
+  "rust-analyzer.check.command": "clippy",
   "search.exclude": {
     "**/.pnpm/**": true,
     "**/dist/**": true,
@@ -145,43 +148,6 @@
   "terminal.integrated.enableImages": true,
   "terminal.integrated.enableMultiLinePasteWarning": "never",
   "terminal.integrated.smoothScrolling": true,
-  "todo-tree.general.tags": [
-    "TODO",
-    "FIXME",
-    "NOTE",
-    "REVIEW",
-    "HACK"
-  ],
-  "todo-tree.highlights.customHighlight": {
-    "FIXME": {
-      "foreground": "#ff0",
-      "icon": "flame",
-      "iconColour": "#ff0"
-    },
-    "HACK": {
-      "foreground": "#800080",
-      "icon": "flame",
-      "iconColour": "#800080"
-    },
-    "NOTE": {
-      "foreground": "#00bfff",
-      "icon": "paintbrush",
-      "iconColour": "#00bfff"
-    },
-    "REVIEW": {
-      "foreground": "#008000",
-      "icon": "plus-circle",
-      "iconColour": "#008000"
-    },
-    "TODO": {
-      "foreground": "#ffa500",
-      "icon": "check-circle-fill",
-      "iconColour": "#ffa500"
-    }
-  },
-  "todo-tree.highlights.defaultHighlight": {
-    "gutterIcon": true
-  },
   "update.showReleaseNotes": false,
   "workbench.colorCustomizations": {
     "editor.findMatchHighlightBackground": "#ff6f6f10",
