@@ -23,6 +23,7 @@
   "debug.inlineValues": "on",
   "debug.internalConsoleOptions": "openOnSessionStart",
   "debug.openDebug": "openOnSessionStart",
+  "dev.containers.mountWaylandSocket": false,
   "diffEditor.experimental.useTrueInlineView": true,
   "editor.accessibilitySupport": "off",
   "editor.codeLens": false,
@@ -199,5 +200,8 @@
   },
   "better-todo-tree.highlights.defaultHighlight": {
     "gutterIcon": true
-  }
+  },
+  "security.allowedUNCHosts": [
+    "wsl.localhost"
+  ]
 }
