@@ -15,4 +15,4 @@ set trimblanks           # 末尾空白を保存時に自動削除
 set zap                  # Delete/Backspaceキーで選択範囲を削除
 
 # シンタックスハイライト（同梱の定義を全て有効化）
-include "C:/Program Files/Git/usr/share/nano/*.nanorc"
+include "/usr/share/nano/*.nanorc"

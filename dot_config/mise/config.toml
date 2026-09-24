@@ -1,5 +1,0 @@
-[tools]
-"aqua:cli/cli" = "latest"
-"aqua:jesseduffield/lazygit" = "latest"
-node = "24"
-pnpm = "latest"

@@ -1,0 +1,6 @@
+[tools]
+act = "latest"
+"github:cli/cli" = "latest"
+lazygit = "latest"
+node = "24"
+pnpm = "latest"

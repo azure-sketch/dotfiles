@@ -1,0 +1,32 @@
+# if running bash
+if [ -n "$BASH_VERSION" ]; then
+    # include .bashrc if it exists
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
+# set custom PATH
+export PATH="$PATH:$APPDATA/Local/Programs/Microsoft VS Code/bin"
+. "$HOME/.cargo/env"
+
+# set locale
+export LC_ALL=ja_JP.utf8
+export LANG=ja_JP.utf8
+export LANGUAGE=ja_JP.utf8
+export LC_CTYPE="ja_JP.utf8"
+export LC_NUMERIC="ja_JP.utf8"
+export LC_TIME="ja_JP.utf8"
+export LC_COLLATE="ja_JP.utf8"
+export LC_MONETARY="ja_JP.utf8"
+export LC_MESSAGES="ja_JP.utf8"

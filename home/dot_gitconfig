@@ -11,6 +11,8 @@
 	symlinks = true
 [fetch]
 	prune = true
+[init]
+	defaultBranch = main
 [user]
 	name = azure-sketch
 	email = 219801530+azure-sketch@users.noreply.github.com
