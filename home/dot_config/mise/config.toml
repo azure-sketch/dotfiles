@@ -2,6 +2,7 @@
 act = "latest"
 eza = "latest"
 "github:cli/cli" = "latest"
+lazydocker = "latest"
 lazygit = "latest"
 node = "24"
 pnpm = "latest"
