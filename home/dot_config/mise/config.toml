@@ -1,5 +1,6 @@
 [tools]
 act = "latest"
+eza = "latest"
 "github:cli/cli" = "latest"
 lazygit = "latest"
 node = "24"
