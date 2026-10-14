@@ -1,9 +1,10 @@
 gui:
-  branchColorPatterns:
-    '^develop/': 'purple'
-    '^release': 'green'
-    'fix': 'yellow'
-    'feature': 'lightblue'
   language: 'ja'
   nerdFontsVersion: '3'
   showFileTree: true
+  theme:
+    branchColorPatterns:
+      '^develop/': 'purple'
+      '^release': 'green'
+      'fix': 'yellow'
+      'feature': 'lightblue'
