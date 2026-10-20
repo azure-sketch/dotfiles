@@ -22,3 +22,7 @@ accessible_prompter: disabled
 spinner: enabled
 # Whether telemetry is enabled, disabled, or logging. Supported values: enabled, disabled, log
 telemetry: disabled
+aliases:
+    prl: pr list
+    prc: pr create --fill
+    prv: pr view
