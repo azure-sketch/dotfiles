@@ -1,10 +1,16 @@
 gui:
   language: 'ja'
+  mouseEvents: false
   nerdFontsVersion: '3'
+  showCommandLog: false
+  showDivergenceFromBaseBranch: arrowAndNumber
   showFileTree: true
+  showRandomTip: false
   theme:
     branchColorPatterns:
       '^develop/': 'purple'
       '^release': 'green'
       'fix': 'yellow'
       'feature': 'lightblue'
+os:
+  editPreset: nano
