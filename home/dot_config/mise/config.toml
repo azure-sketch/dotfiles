@@ -7,6 +7,9 @@ lazygit = "latest"
 node = "24"
 pnpm = "latest"
 starship = "latest"
+yazi = "latest"
 
 [settings.self_update]
 auto = true
+check_duration = "1d"
+minimum_release_age = "24h"
