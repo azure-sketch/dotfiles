@@ -1,4 +1,11 @@
-.env
+# OS
 .DS_Store
-.vscode/
+Thumbs.db
+desktop.ini
 
+# secret
+.env
+
+# log
+*.log
+*.tmp
