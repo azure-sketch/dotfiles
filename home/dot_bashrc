@@ -94,6 +94,9 @@ lg() {
     fi
 }
 
+# browser
+export BROWSER=xdg-open
+
 eval "$(mise activate bash)"
 
 # completion

@@ -1,13 +1,19 @@
 [tools]
 act = "latest"
 eza = "latest"
+fd = "latest"
 "github:cli/cli" = "latest"
+jq = "latest"
 lazydocker = "latest"
 lazygit = "latest"
+neovim = "stable"
 node = "24"
 pnpm = "latest"
+ripgrep = "latest"
 starship = "latest"
+tree-sitter = "latest"
 yazi = "latest"
+yq = "latest"
 
 [settings.self_update]
 auto = true
