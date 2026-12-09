@@ -8,6 +8,10 @@ auto = true
 check_duration = "1d"
 minimum_release_age = "24h"
 
+[shell_alias]
+daily = "mise run daily"
+dotcd = '(eval cd "$(mise settings get dotfiles.root)" && exec $SHELL)'
+
 [tools]
 act = "latest"
 eza = "latest"

@@ -10,6 +10,7 @@ fi
 alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
+alias lg='lazygit'
 alias ldoc='lazydocker'
 
 # ---- functions ----

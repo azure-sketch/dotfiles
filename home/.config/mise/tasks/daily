@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#MISE description="Daily check for update (apt + mise)"
+set -uo pipefail
+
+echo "==> apt: パッケージ一覧を更新"
+sudo apt update -qq
+
+# 更新があるときだけ upgrade
+if [ -n "$(apt list --upgradable 2>/dev/null | sed 1d)" ]; then
+    echo "==> apt: アップグレード"
+    sudo apt upgrade -y
+    sudo apt autoremove -y
+    sudo apt clean
+else
+    echo "==> apt: 更新なし"
+fi
+
+echo "==> mise: 更新確認"
+if [ "$(mise outdated --json)" != "{}" ]; then
+    mise upgrade
+    mise prune -y
+    mise cache prune
+else
+    echo "==> mise: 更新なし"
+fi
