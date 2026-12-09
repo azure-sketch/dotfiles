@@ -1,37 +1,36 @@
-# set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/bin" ] ; then
-    PATH="$HOME/bin:$PATH"
-fi
+# ---- PATH ----
+for d in "$HOME/bin" "$HOME/.local/bin"; do
+    [ -d "$d" ] && PATH="$d:$PATH"
+done
+unset d
 
-# set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/.local/bin" ] ; then
-    PATH="$HOME/.local/bin:$PATH"
-fi
+export PATH
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-# set custom PATH
-export PATH="$PATH:$LOCALAPPDATA/Programs/Microsoft VS Code/bin"
-. "$HOME/.cargo/env"
+vscode_bin="$LOCALAPPDATA/Programs/Microsoft VS Code/bin"
+[ -d "$vscode_bin" ] && export PATH="$PATH:$vscode_bin"
+unset vscode_bin
 
-# set locale
+# ---- locale ----
 export LANG=ja_JP.utf8
 export LANGUAGE=ja_JP:ja
 
-# git credentials
+# ---- default apps ----
+export EDITOR=nano
+export VISUAL=nano
+export BROWSER=xdg-open
+
+# ---- ssh-agent ----
 if [ -z "$SSH_AUTH_SOCK" ]; then
-   # Check for a currently running instance of the agent
-   RUNNING_AGENT="`ps -ax | grep 'ssh-agent -s' | grep -v grep | wc -l | tr -d '[:space:]'`"
-   if [ "$RUNNING_AGENT" = "0" ]; then
-        # Launch a new instance of the agent
-        ssh-agent -s &> $HOME/.ssh/ssh-agent
-   fi
-   eval `cat $HOME/.ssh/ssh-agent` > /dev/null
-   ssh-add 2> /dev/null
+    RUNNING_AGENT="$(ps -ax | grep 'ssh-agent -s' | grep -v grep | wc -l | tr -d '[:space:]')"
+    if [ "$RUNNING_AGENT" = "0" ]; then
+        ssh-agent -s &> "$HOME/.ssh/ssh-agent"
+    fi
+    eval "$(cat "$HOME/.ssh/ssh-agent")" > /dev/null
+    ssh-add 2> /dev/null
 fi
 
-# if running bash
-if [ -n "$BASH_VERSION" ]; then
-    # include .bashrc if it exists
-    if [ -f "$HOME/.bashrc" ]; then
-        . "$HOME/.bashrc"
-    fi
+# ---- load .bashrc (末尾) ----
+if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
 fi

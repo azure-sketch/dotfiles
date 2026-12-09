@@ -1,3 +1,13 @@
+[dotfile_groups.home]
+root = "~/.dotfiles/home"
+target = "~"
+mode = "symlink-each"
+
+[settings.self_update]
+auto = true
+check_duration = "1d"
+minimum_release_age = "24h"
+
 [tools]
 act = "latest"
 eza = "latest"
@@ -14,8 +24,3 @@ starship = "latest"
 tree-sitter = "latest"
 yazi = "latest"
 yq = "latest"
-
-[settings.self_update]
-auto = true
-check_duration = "1d"
-minimum_release_age = "24h"
