@@ -3,16 +3,22 @@
 	st = status
 	br = branch
 	co = checkout
+[branch]
+	sort = -committerdate
 [color]
 	ui = true
 [core]
 	autocrlf = input
 	editor = nano
 	symlinks = true
+[diff]
+	algorithm = histogram
 [fetch]
 	prune = true
 [init]
 	defaultBranch = main
+[push]
+	autoSetupRemote = true
 [user]
 	name = azure-sketch
 	email = 219801530+azure-sketch@users.noreply.github.com
