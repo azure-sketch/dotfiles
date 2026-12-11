@@ -15,6 +15,15 @@ shopt -s globstar
 # ---- alias ----
 [ -f ~/.bash_aliases ] && . ~/.bash_aliases
 
+# ---- ssh-agent (1Password via npiperelay) ----
+export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+if ! ss -lx 2>/dev/null | grep -q "$SSH_AUTH_SOCK"; then
+  rm -f "$SSH_AUTH_SOCK"
+  (setsid socat UNIX-LISTEN:"$SSH_AUTH_SOCK",fork \
+    EXEC:"npiperelay.exe -ei -s //./pipe/openssh-ssh-agent",nofork \
+    >/dev/null 2>&1 &)
+fi
+
 # ---- tools (completion > activation) ----
 if ! shopt -oq posix; then
     if [ -f /usr/share/bash-completion/bash_completion ]; then
