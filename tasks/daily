@@ -7,19 +7,48 @@ sudo apt update -qq
 
 # 更新があるときだけ upgrade
 if [ -n "$(apt list --upgradable 2>/dev/null | sed 1d)" ]; then
-    echo "==> apt: アップグレード"
-    sudo apt upgrade -y
-    sudo apt autoremove -y
-    sudo apt clean
+	echo "==> apt: アップグレード"
+	sudo apt upgrade -y
+	sudo apt autoremove -y
+	sudo apt clean
 else
-    echo "==> apt: 更新なし"
+	echo "==> apt: 更新なし"
 fi
 
-echo "==> mise: 更新確認"
+echo -e "\n==> mise: 更新確認"
 if [ "$(mise outdated --json)" != "{}" ]; then
-    mise upgrade
-    mise prune -y
-    mise cache prune
+	mise upgrade
+	mise prune -y
+	mise cache prune
 else
-    echo "==> mise: 更新なし"
+	echo "==> mise: 更新なし"
+fi
+
+echo -e "\n==> mise: doctor"
+doctor_out=$(mise doctor 2>&1)
+doctor_rc=$?
+doctor_msgs=$(awk '/^[0-9]+ problems? found/{f=1} f' <<<"$doctor_out")
+if [ "$doctor_rc" -ne 0 ] || [ -n "$doctor_msgs" ]; then
+	echo "!! mise doctor: 警告/問題あり (exit=$doctor_rc)"
+	echo "$doctor_msgs"
+else
+	echo "==> mise doctor: 異常なし"
+fi
+
+echo -e "\n==> dotfiles: 状態確認"
+mise dot status
+
+echo -e "\n==> symlink: リンク切れ確認"
+broken=$(
+	{
+		find "$HOME" -maxdepth 1 -xtype l
+		find "$HOME/.config" -maxdepth 3 -xtype l
+		find /etc /usr/local -xtype l
+	} 2>/dev/null
+)
+if [ -n "$broken" ]; then
+	echo "!! リンク切れ:"
+	echo "$broken"
+else
+	echo "==> symlink: 異常なし"
 fi
