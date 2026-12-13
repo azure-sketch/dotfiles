@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#MISE description="Bootstrap (locale / Rust / rootless Docker Engine)"
+#MISE skip_if="docker context inspect rootless >/dev/null 2>&1 && command -v rustup >/dev/null 2>&1"
+set -euo pipefail
+
+grep -q '^LANG=ja_JP' /etc/default/locale 2>/dev/null || sudo update-locale LANG=ja_JP.UTF-8 LANGUAGE=ja_JP:ja
+
+if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+	curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+		sh -s -- -y --no-modify-path
+fi
+
+user="$(id -un)"
+grep -q "^${user}:" /etc/subuid || sudo usermod --add-subuids 100000-165535 "$user"
+grep -q "^${user}:" /etc/subgid || sudo usermod --add-subgids 100000-165535 "$user"
+sudo loginctl enable-linger "$user"
+docker context inspect rootless >/dev/null 2>&1 || dockerd-rootless-setuptool.sh install
