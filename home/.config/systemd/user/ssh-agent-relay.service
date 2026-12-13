@@ -1,0 +1,12 @@
+[Unit]
+Description=Relay SSH agent to 1Password on Windows (npiperelay)
+
+[Service]
+Type=simple
+ExecStartPre=-/bin/rm -f %h/.ssh/agent.sock
+ExecStart=/usr/bin/socat "UNIX-LISTEN:%h/.ssh/agent.sock,fork,umask=077" "EXEC:\"/usr/local/bin/npiperelay.exe -ei -s //./pipe/openssh-ssh-agent\",nofork"
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
