@@ -13,3 +13,9 @@ curl -fsSL https://mise.run | sh
 git clone https://github.com/azure-sketch/dotfiles ~/.dotfiles
 cd ~/.dotfiles && ~/.local/bin/mise trust && ~/.local/bin/mise bootstrap
 ```
+
+Restart Bash
+
+```bash
+exec bash -l
+```

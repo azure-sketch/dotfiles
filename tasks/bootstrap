@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Bootstrap (locale / Rust / rootless Docker Engine)"
-#MISE skip_if="docker context inspect rootless >/dev/null 2>&1 && command -v rustup >/dev/null 2>&1"
+#MISE skip_if="docker context inspect rootless >/dev/null 2>&1 && [ -x \"$HOME/.cargo/bin/rustup\" ] >/dev/null 2>&1"
 set -euo pipefail
 
 grep -q '^LANG=ja_JP' /etc/default/locale 2>/dev/null || sudo update-locale LANG=ja_JP.UTF-8 LANGUAGE=ja_JP:ja
