@@ -37,7 +37,6 @@ fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
 
 [bootstrap.packages]
 "apt:unzip" = "latest"
-"apt:ca-certificates" = "latest"
 "apt:bash-completion" = "latest"
 "apt:language-pack-ja" = "latest"
 "apt:build-essential" = "latest"

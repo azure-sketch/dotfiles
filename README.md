@@ -2,19 +2,24 @@
 
 Managed with [mise](https://mise.jdx.dev/)
 
+## Setup (for WSL2)
+
+`/etc/wsl.conf`
+```conf
+[boot]
+systemd=true
+```
+
 ## Setup (for Linux)
 
 ```bash
-sudo apt update && sudo apt install -y git curl
+sudo apt update && sudo apt install -y curl ca-certificates
 curl -fsSL https://mise.run | sh
 ```
 
 ```bash
-git clone https://github.com/azure-sketch/dotfiles ~/.dotfiles
-cd ~/.dotfiles && ~/.local/bin/mise trust && ~/.local/bin/mise bootstrap
+~/.local/bin/mise bootstrap --from https://github.com/azure-sketch/dotfiles.git --from-dir ~/.dotfiles --config-dir .config/mise
 ```
-
-Restart Bash
 
 ```bash
 exec bash -l
