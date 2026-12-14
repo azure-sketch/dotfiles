@@ -1,0 +1,60 @@
+[dotfile_groups.home]
+root = "~/.dotfiles/home"
+target = "~"
+mode = "symlink-each"
+
+[settings.self_update]
+auto = true
+check_duration = "1d"
+minimum_release_age = "24h"
+
+[shell_alias]
+daily = "mise run daily"
+dotcd = '(eval cd "$(mise settings get dotfiles.root)" && exec $SHELL)'
+
+[tools]
+act = "latest"
+eza = "latest"
+fd = "latest"
+"github:cli/cli" = "latest"
+jq = "latest"
+lazydocker = "latest"
+lazygit = "latest"
+neovim = "stable"
+node = "24"
+pnpm = "latest"
+ripgrep = "latest"
+starship = "latest"
+tree-sitter = "latest"
+yazi = "latest"
+yq = "latest"
+
+[bootstrap.apt.sources.docker]
+uris = "https://download.docker.com/linux/ubuntu"
+components = "stable"
+key = "https://download.docker.com/linux/ubuntu/gpg"
+fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
+[bootstrap.packages]
+"apt:unzip" = "latest"
+"apt:bash-completion" = "latest"
+"apt:language-pack-ja" = "latest"
+"apt:build-essential" = "latest"
+"apt:uidmap" = "latest"
+"apt:docker-ce" = "latest"
+"apt:docker-ce-cli" = "latest"
+"apt:containerd.io" = "latest"
+"apt:docker-buildx-plugin" = "latest"
+"apt:docker-compose-plugin" = "latest"
+"apt:docker-ce-rootless-extras" = "latest"
+
+[bootstrap.services.docker]
+state = "stopped"
+enabled = false
+
+[bootstrap.services."docker.socket"]
+state = "stopped"
+enabled = false
+
+[bootstrap.hooks.final]
+run = "mise run verify"
