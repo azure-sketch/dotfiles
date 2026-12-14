@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#MISE description="Operation check"
+set -uo pipefail
+
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+fail=0
+check() {
+	echo "==> $*"
+	"$@" || {
+		echo "    FAILED: $*" >&2
+		fail=1
+	}
+}
+
+check node --version
+check pnpm --version
+check rustup --version
+check cargo --version
+check rustc --version
+check docker run --rm hello-world
+
+exit "$fail"

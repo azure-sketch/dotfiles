@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="WSL: Install exe into /usr/local/bin"
+#MISE description="WSL: Install exe into /usr/local/bin (for bootstrap)"
 set -euo pipefail
 
 install_exe() {

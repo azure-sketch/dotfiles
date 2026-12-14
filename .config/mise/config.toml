@@ -55,3 +55,6 @@ enabled = false
 [bootstrap.services."docker.socket"]
 state = "stopped"
 enabled = false
+
+[bootstrap.hooks.final]
+run = "mise run verify"
