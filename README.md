@@ -25,7 +25,7 @@ systemd=true
 ```
 
 ```bash
-mise -E wsl bootstrap --from https://github.com/azure-sketch/dotfiles.git --from-dir ~/.dotfiles --config-dir .config/mise
+mise -E wsl bootstrap --save-env --from https://github.com/azure-sketch/dotfiles.git --from-dir ~/.dotfiles --config-dir .config/mise
 ```
 
 ### Restart Bash
