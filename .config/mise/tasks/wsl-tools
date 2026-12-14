@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="WSL: Install exe into /usr/local/bin"
+set -euo pipefail
+
+install_exe() {
+	local repo=$1 asset=$2 exe=$3 tmp
+	[ -x "/usr/local/bin/$exe" ] && return 0
+	tmp="$(mktemp -d)"
+	curl -fsSL "https://github.com/${repo}/releases/latest/download/${asset}" -o "$tmp/a.zip"
+	unzip -q -o "$tmp/a.zip" "$exe" -d "$tmp"
+	sudo install -m 0755 "$tmp/$exe" "/usr/local/bin/$exe"
+	rm -rf "$tmp"
+}
+
+install_exe equalsraf/win32yank win32yank-x64.zip win32yank.exe
+install_exe jstarks/npiperelay npiperelay_windows_amd64.zip npiperelay.exe

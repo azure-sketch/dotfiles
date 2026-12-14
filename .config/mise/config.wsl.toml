@@ -1,0 +1,14 @@
+[bootstrap.packages]
+"apt:socat" = "latest"
+
+[dotfile_groups.wsl]
+root = "~/.dotfiles/wsl"
+target = "~"
+mode = "symlink-each"
+
+[bootstrap.hooks.post-dotfiles]
+run = [
+	"mise run wsl-tools",
+	"systemctl --user daemon-reload",
+	"systemctl --user enable --now ssh-agent-relay.service",
+]
