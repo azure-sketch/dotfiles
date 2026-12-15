@@ -3,7 +3,7 @@ case $- in *i*) ;; *) return;; esac
 
 # ---- history ----
 HISTCONTROL=ignoreboth
-HISTSIZE=1000
+HISTSIZE=100000
 HISTFILESIZE=2000
 shopt -s histappend
 
@@ -28,4 +28,6 @@ if ! shopt -oq posix; then
 fi
 
 eval "$(mise activate bash)"
+eval "$(fzf --bash)"
+eval "$(zoxide init bash)"
 eval "$(starship init bash)"

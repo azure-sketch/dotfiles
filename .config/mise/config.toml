@@ -16,6 +16,7 @@ dotcd = '(eval cd "$(mise settings get dotfiles.root)" && exec $SHELL)'
 act = "latest"
 eza = "latest"
 fd = "latest"
+fzf = "latest"
 "github:cli/cli" = "latest"
 jq = "latest"
 lazydocker = "latest"
@@ -28,6 +29,7 @@ starship = "latest"
 tree-sitter = "latest"
 yazi = "latest"
 yq = "latest"
+zoxide = "latest"
 
 [bootstrap.apt.sources.docker]
 uris = "https://download.docker.com/linux/ubuntu"
