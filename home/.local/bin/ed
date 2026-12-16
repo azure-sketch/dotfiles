@@ -25,4 +25,9 @@ for f in "${files[@]}"; do
 done
 
 [ -n "$line" ] && nvim --server "$sock" --remote-send "<Cmd>${line}<CR>"
+
+if [ -n "${ED_CLOSE_ORIGIN:-}" ] && [ -n "${ZELLIJ_PANE_ID:-}" ]; then
+  zellij action close-pane --pane-id "$ZELLIJ_PANE_ID" >/dev/null 2>&1
+fi
 [ -f "$pane" ] && zellij action focus-pane-id "$(cat "$pane")"
+exit 0

@@ -21,7 +21,8 @@ keybinds {
     bind "Alt q" { Quit; }
     bind "Alt Space" { ToggleFloatingPanes; }
     bind "Alt g" {
-      Run "lazygit" {
+      Run "env" "ED_CLOSE_ORIGIN=1" "lazygit" {
+        name "lazygit"
         floating true
         close_on_exit true
       }
@@ -33,7 +34,8 @@ keybinds {
       }
     }
     bind "Alt r" {
-      Run "scooter" {
+      Run "env" "ED_CLOSE_ORIGIN=1" "scooter" {
+        name "scooter"
         floating true
         close_on_exit true
       }
