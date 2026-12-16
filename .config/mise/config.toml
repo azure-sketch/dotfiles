@@ -26,12 +26,18 @@ neovim = "stable"
 node = "24"
 pnpm = "latest"
 ripgrep = "latest"
+scooter = "latest"
 starship = "latest"
 tree-sitter = "latest"
 yazi = "latest"
 yq = "latest"
 zellij = "latest"
 zoxide = "latest"
+
+[tools."github:fresh2dev/zellij-autolock"]
+version = "latest"
+asset_pattern = "zellij-autolock.wasm"
+postinstall = 'mkdir -p "$HOME/.config/zellij/plugins" && ln -sf "$MISE_TOOL_INSTALL_PATH"/*.wasm "$HOME/.config/zellij/plugins/"'
 
 [bootstrap.apt.sources.docker]
 uris = "https://download.docker.com/linux/ubuntu"

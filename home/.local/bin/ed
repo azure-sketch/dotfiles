@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+sess="${ZELLIJ_SESSION_NAME:-default}"
+sock="/tmp/nvim-${sess}.sock"
+pane="/tmp/nvim-${sess}.pane"
+
+if ! nvim --server "$sock" --remote-expr "1" >/dev/null 2>&1; then
+  echo "ed: nvim が見つかりません。先に e で nvim を起動してください ($sock)" >&2
+  exit 1
+fi
+
+line=""
+files=()
+for a in "$@"; do
+  case "$a" in
+    +[0-9]*) line="${a#+}" ;;
+    *) files+=("$a") ;;
+  esac
+done
+
+for f in "${files[@]}"; do
+  abs="$(realpath -m -- "$f")"
+  q="${abs//\'/\'\'}"
+  nvim --server "$sock" \
+    --remote-expr "execute('edit ' . fnameescape('$q'))" >/dev/null
+done
+
+[ -n "$line" ] && nvim --server "$sock" --remote-send "<Cmd>${line}<CR>"
+
+if [ -n "${ED_CLOSE_ORIGIN:-}" ] && [ -n "${ZELLIJ_PANE_ID:-}" ]; then
+  zellij action close-pane --pane-id "$ZELLIJ_PANE_ID" >/dev/null 2>&1
+fi
+[ -f "$pane" ] && zellij action focus-pane-id "$(cat "$pane")"
+exit 0

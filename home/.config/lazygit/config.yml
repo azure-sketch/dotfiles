@@ -17,4 +17,9 @@ gui:
       '^fix/': 'yellow'
       '^release/': 'green'
 os:
-  editPreset: nano
+  edit: 'ed {{filename}}'
+  editAtLine: 'ed {{filename}} +{{line}}'
+  editAtLineAndWait: 'ed {{filename}} +{{line}}'
+  editInTerminal: false
+
+promptToReturnFromSubprocess: false

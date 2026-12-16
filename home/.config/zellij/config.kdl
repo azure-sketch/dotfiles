@@ -1,0 +1,45 @@
+plugins {
+  autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
+    is_enabled true
+    lock_regex "^(nvim|ed)(\\.exe)?( .*)?$"
+  }
+}
+load_plugins { autolock; }
+
+keybinds {
+  locked {
+    bind "Alt ." { SwitchToMode "normal"; }
+  }
+  shared_except "locked" {
+    bind "Alt ." { SwitchToMode "locked"; }
+  }
+  shared {
+    bind "Alt h" { MoveFocus "left"; }
+    bind "Alt j" { MoveFocus "down"; }
+    bind "Alt k" { MoveFocus "up"; }
+    bind "Alt l" { MoveFocus "right"; }
+    bind "Alt q" { Quit; }
+    bind "Alt Space" { ToggleFloatingPanes; }
+    bind "Alt g" {
+      Run "env" "ED_CLOSE_ORIGIN=1" "lazygit" {
+        name "lazygit"
+        floating true
+        close_on_exit true
+      }
+    }
+    bind "Alt d" {
+      Run "lazydocker" {
+        floating true
+        close_on_exit true
+      }
+    }
+    bind "Alt r" {
+      Run "env" "ED_CLOSE_ORIGIN=1" "scooter" {
+        name "scooter"
+        floating true
+        close_on_exit true
+      }
+    }
+  }
+}
+show_startup_tips false
