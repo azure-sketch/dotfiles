@@ -15,7 +15,7 @@ shopt -s globstar
 # ---- alias ----
 [ -f ~/.bash_aliases ] && . ~/.bash_aliases
 
-# ---- ssh-agent (1Password via npiperelay) ----
+# ---- ssh-agent (1Password) ----
 export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
 
 # ---- tools (completion > activation) ----

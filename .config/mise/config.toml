@@ -29,6 +29,7 @@ starship = "latest"
 tree-sitter = "latest"
 yazi = "latest"
 yq = "latest"
+zellij = "latest"
 zoxide = "latest"
 
 [bootstrap.apt.sources.docker]
