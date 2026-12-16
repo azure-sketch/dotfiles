@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+sock="/tmp/nvim-${ZELLIJ_SESSION_NAME:-default}.sock"
+if [ -n "$ZELLIJ_PANE_ID" ]; then
+  echo "terminal_${ZELLIJ_PANE_ID}" > "/tmp/nvim-${ZELLIJ_SESSION_NAME}.pane"
+fi
+rm -f "$sock"
+exec nvim --listen "$sock" "$@"

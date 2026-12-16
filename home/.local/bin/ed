@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+sess="${ZELLIJ_SESSION_NAME:-default}"
+sock="/tmp/nvim-${sess}.sock"
+pane="/tmp/nvim-${sess}.pane"
+
+if [ ! -S "$sock" ]; then
+  exec nvim "$@"
+fi
+
+line=""
+files=()
+for a in "$@"; do
+  case "$a" in
+    +[0-9]*) line="$a" ;;
+    *) files+=("$a") ;;
+  esac
+done
+
+nvim --server "$sock" --remote-tab "${files[@]}"
+[ -n "$line" ] && nvim --server "$sock" --remote-send "<Cmd>${line#+}<CR>"
+[ -f "$pane" ] && zellij action focus-pane-id "$(cat "$pane")"

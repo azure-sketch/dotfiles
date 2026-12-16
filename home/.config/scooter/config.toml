@@ -1,0 +1,3 @@
+[editor_open]
+command = "ed %file +%line"
+exit = false
