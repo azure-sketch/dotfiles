@@ -1,3 +1,7 @@
+git:
+  diffRenderers:
+    - command: delta --paging=never
+      colorArg: always
 gui:
   language: 'ja'
   mouseEvents: false
@@ -9,8 +13,8 @@ gui:
   theme:
     branchColorPatterns:
       '^develop/': 'purple'
-      '^release': 'green'
-      'fix': 'yellow'
-      'feature': 'lightblue'
+      '^feat/': 'lightblue'
+      '^fix/': 'yellow'
+      '^release/': 'green'
 os:
   editPreset: nano

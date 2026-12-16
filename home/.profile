@@ -20,6 +20,9 @@ export EDITOR=nano
 export VISUAL=nano
 export BROWSER=xdg-open
 
+# ---- color setting ----
+export COLORTERM=truecolor
+
 # ---- load .bashrc (末尾) ----
 if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
     . "$HOME/.bashrc"

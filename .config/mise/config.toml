@@ -14,6 +14,7 @@ dotcd = '(eval cd "$(mise settings get dotfiles.root)" && exec $SHELL)'
 
 [tools]
 act = "latest"
+delta = "latest"
 eza = "latest"
 fd = "latest"
 fzf = "latest"

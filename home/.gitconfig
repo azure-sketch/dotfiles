@@ -10,6 +10,7 @@
 [core]
 	autocrlf = input
 	editor = nano
+	pager = delta
 	symlinks = true
 [diff]
 	algorithm = histogram
@@ -17,8 +18,34 @@
 	prune = true
 [init]
 	defaultBranch = main
+[interactive]
+	diffFilter = delta --color-only
 [push]
 	autoSetupRemote = true
 [user]
 	name = azure-sketch
 	email = 219801530+azure-sketch@users.noreply.github.com
+
+[delta]
+	dark = true
+	line-numbers = true
+	navigate = true
+	true-color = always
+	inline-hint-style = syntax
+	plus-style = syntax "#20303b"
+	plus-non-emph-style = syntax "#20303b"
+	plus-emph-style = syntax "#2c5a66"
+	minus-style = syntax "#37222c"
+	minus-non-emph-style = syntax "#37222c"
+	minus-emph-style = syntax "#713137"
+	line-numbers-plus-style = "#449dab"
+	line-numbers-minus-style = "#914c54"
+	line-numbers-zero-style = "#3b4261"
+	line-numbers-left-format = "{nm:>4}┊"
+	line-numbers-right-format = "{np:>4}│"
+	file-style = bold "#7aa2f7"
+	file-decoration-style = "#3b4261" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-decoration-style = "#3b4261" box
+	hunk-header-file-style = "#bb9af7"
+	hunk-header-line-number-style = "#7dcfff"
