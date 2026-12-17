@@ -33,6 +33,7 @@ yazi = "latest"
 yq = "latest"
 zellij = "latest"
 zoxide = "latest"
+"cargo:git-graph" = "latest"
 
 [tools."github:fresh2dev/zellij-autolock"]
 version = "latest"

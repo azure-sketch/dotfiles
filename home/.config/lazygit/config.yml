@@ -1,4 +1,7 @@
 git:
+  allBranchesLogCmds:
+    - "git-graph --color always --style round --model simple"
+  branchLogCmd: "git-graph --color always --style round --model simple {{branchName}}"
   diffRenderers:
     - command: delta --paging=never
       colorArg: always
