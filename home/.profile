@@ -23,6 +23,14 @@ export BROWSER=xdg-open
 # ---- color setting ----
 export COLORTERM=truecolor
 
+# ---- fzf ----
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+export FZF_DEFAULT_OPTS='--height=60% --layout=reverse --border --info=inline-right'
+export FZF_CTRL_T_OPTS="--preview 'eza --color=always -la {} 2>/dev/null || head -100 {}'"
+export FZF_ALT_C_OPTS="--preview 'eza --color=always --tree --level=2 {}'"
+
 # ---- load .bashrc (末尾) ----
 if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
     . "$HOME/.bashrc"
