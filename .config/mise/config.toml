@@ -59,6 +59,11 @@ fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
 "apt:docker-compose-plugin" = "latest"
 "apt:docker-ce-rootless-extras" = "latest"
 
+[bootstrap.ssh.config."github.com"]
+user = "git"
+hostname = "github.com"
+identity_agent = "~/.1password/agent.sock"
+
 [bootstrap.services.docker]
 state = "stopped"
 enabled = false

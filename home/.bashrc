@@ -15,9 +15,6 @@ shopt -s globstar
 # ---- alias ----
 [ -f ~/.bash_aliases ] && . ~/.bash_aliases
 
-# ---- ssh-agent (1Password) ----
-export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
-
 # ---- tools (completion > activation) ----
 if ! shopt -oq posix; then
     if [ -f /usr/share/bash-completion/bash_completion ]; then

@@ -9,7 +9,7 @@ fi
 
 alias ls='eza --icons'
 alias ll='eza -la --icons --git'
-alias lt='eza --tree --level=2 --icons --git-ignore'
+alias lt='eza -aT --level=2 --icons --git-ignore -I .git'
 
 alias lg='lazygit'
 alias ldoc='lazydocker'
