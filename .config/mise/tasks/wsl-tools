@@ -13,4 +13,4 @@ install_exe() {
 }
 
 install_exe equalsraf/win32yank win32yank-x64.zip win32yank.exe
-install_exe jstarks/npiperelay npiperelay_windows_amd64.zip npiperelay.exe
+install_exe albertony/npiperelay npiperelay_windows_amd64.zip npiperelay.exe
