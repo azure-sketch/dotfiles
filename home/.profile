@@ -7,10 +7,6 @@ unset d
 export PATH
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-vscode_bin="$LOCALAPPDATA/Programs/Microsoft VS Code/bin"
-[ -d "$vscode_bin" ] && export PATH="$PATH:$vscode_bin"
-unset vscode_bin
-
 # ---- locale ----
 export LANG=ja_JP.utf8
 export LANGUAGE=ja_JP:ja
