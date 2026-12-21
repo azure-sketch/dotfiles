@@ -7,8 +7,18 @@ target = "~"
 mode = "symlink-each"
 
 [bootstrap.hooks.post-dotfiles]
-run = [
-	"mise run wsl-tools",
-	"systemctl --user daemon-reload",
-	"systemctl --user enable --now ssh-agent-relay.service",
+run = "mise run wsl-tools"
+
+[bootstrap.linux.systemd.units.ssh-agent-relay]
+description = "Relay SSH agent to 1Password on Windows (npiperelay)"
+exec_start_pre = [
+	"/bin/mkdir -p %h/.1password",
+	"-/bin/rm -f %h/.1password/agent.sock",
 ]
+exec_start = """\
+  /usr/bin/socat \
+  "UNIX-LISTEN:%h/.1password/agent.sock,fork,umask=077" \
+  "EXEC:\\"/usr/local/bin/npiperelay.exe -ei -s //./pipe/openssh-ssh-agent\\",nofork"\
+"""
+restart = "on-failure"
+restart_sec = "2"
