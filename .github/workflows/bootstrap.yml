@@ -37,6 +37,10 @@ jobs:
           sudo apt purge -y 'moby-*' docker.io containerd runc || true
           sudo apt autoremove -y
           sudo rm -rf /var/lib/docker /var/lib/containerd /var/run/docker.sock
+          rm -rf "$HOME/.cargo" "$HOME/.rustup"
+          sudo rm -rf /usr/share/rust
+          echo "CARGO_HOME=" >> "$GITHUB_ENV"
+          echo "RUSTUP_HOME=" >> "$GITHUB_ENV"
 
       - name: Bootstrap (Linux)
         run: |
