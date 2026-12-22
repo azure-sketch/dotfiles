@@ -38,7 +38,7 @@ jobs:
       - name: Bootstrap (Linux)
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          mise bootstrap -y \
+          mise bootstrap -y --force-dotfiles \
             --from "$GITHUB_WORKSPACE" \
             --from-dir ~/.dotfiles \
             --config-dir .config/mise
