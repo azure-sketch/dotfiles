@@ -1,0 +1,54 @@
+name: bootstrap
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 18 * * 0" # Every Mon 03:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bootstrap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MISE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mise
+        run: |
+          sudo apt update && sudo apt install -y curl ca-certificates
+          curl -fsSL https://mise.run | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Remove preinstalled moby packages
+        run: |
+          sudo apt remove -y --purge 'moby-*' || true
+
+      - name: Bootstrap (Linux)
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          mise bootstrap -y \
+            --from "$GITHUB_WORKSPACE" \
+            --from-dir ~/.dotfiles \
+            --config-dir .config/mise
+
+      - name: Verify
+        shell: bash -l {0}
+        run: |
+          set -euxo pipefail
+          mise doctor
+          test -z "$(mise ls --missing)"
+          ls ~/.config/zellij/plugins/*.wasm
+          test -L ~/.config/nvim
+          mise install
