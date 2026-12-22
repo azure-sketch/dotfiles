@@ -29,6 +29,7 @@ yq = "latest"
 zellij = "latest"
 zoxide = "latest"
 "cargo:git-graph" = "latest"
+bat = "latest"
 
 [tools."github:fresh2dev/zellij-autolock"]
 version = "latest"

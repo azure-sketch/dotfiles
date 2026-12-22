@@ -7,9 +7,9 @@ if [ -x /usr/bin/dircolors ]; then
     alias egrep='egrep --color=auto'
 fi
 
-alias ls='eza --icons'
-alias ll='eza -la --icons --git'
-alias lt='eza -aT --level=2 --icons --git-ignore -I .git'
+alias ls='eza --icons=auto'
+alias ll='eza -la --icons=auto --git'
+alias lt='eza -aT -L 2 -I .git --icons=auto --git-ignore'
 
 alias lg='lazygit'
 alias ldoc='lazydocker'
