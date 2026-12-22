@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths:
+      - ".config/mise/**"
+      - ".github/workflows/bootstrap.yml"
   schedule:
     - cron: "0 18 * * 0" # Every Mon 03:00 JST
   workflow_dispatch:
