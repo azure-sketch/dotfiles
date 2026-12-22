@@ -1,8 +1,3 @@
-[dotfile_groups.home]
-root = "~/.dotfiles/home"
-target = "~"
-mode = "symlink-each"
-
 [settings.self_update]
 auto = true
 check_duration = "1d"
@@ -39,6 +34,14 @@ zoxide = "latest"
 version = "latest"
 asset_pattern = "zellij-autolock.wasm"
 postinstall = 'mkdir -p "$HOME/.config/zellij/plugins" && ln -sf "$MISE_TOOL_INSTALL_PATH"/*.wasm "$HOME/.config/zellij/plugins/"'
+
+[dotfile_groups.home]
+root = "home"
+target = "~"
+mode = "symlink-each"
+
+[dotfile_groups.home.entries]
+"~/.config/nvim" = { mode = "symlink" }
 
 [bootstrap.apt.sources.docker]
 uris = "https://download.docker.com/linux/ubuntu"
