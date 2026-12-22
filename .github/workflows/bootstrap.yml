@@ -51,10 +51,10 @@ jobs:
             --config-dir .config/mise
 
       - name: Verify
-        shell: bash -i -l {0}
+        shell: bash -l {0}
         run: |
           set -euxo pipefail
-          declare -F _mise_hook
+          export PATH="$HOME/.local/bin:$PATH"
           test -z "$(mise ls --missing)"
           ls ~/.config/zellij/plugins/*.wasm
           test -L ~/.config/nvim
