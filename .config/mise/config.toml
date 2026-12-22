@@ -36,6 +36,9 @@ version = "latest"
 asset_pattern = "zellij-autolock.wasm"
 postinstall = 'mkdir -p "$HOME/.config/zellij/plugins" && ln -sf "$MISE_TOOL_INSTALL_PATH"/*.wasm "$HOME/.config/zellij/plugins/"'
 
+[env]
+_.path = ["~/.cargo/bin"]
+
 [dotfile_groups.home]
 root = "home"
 target = "~"
@@ -75,6 +78,12 @@ enabled = false
 [bootstrap.services."docker.socket"]
 state = "stopped"
 enabled = false
+
+[bootstrap.hooks.pre-tools]
+run = '''
+  [ -x "$HOME/.cargo/bin/rustup" ] || \
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+'''
 
 [bootstrap.hooks.final]
 run = "mise run verify"
