@@ -51,7 +51,7 @@ jobs:
             --config-dir .config/mise
 
       - name: Verify
-        shell: bash -l {0}
+        shell: bash -i -l {0}
         run: |
           set -euxo pipefail
           mise doctor
