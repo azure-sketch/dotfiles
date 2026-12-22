@@ -31,9 +31,12 @@ jobs:
           curl -fsSL https://mise.run | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Remove preinstalled moby packages
+      - name: Make runner look like a fresh Ubuntu
         run: |
-          sudo apt remove -y --purge 'moby-*' || true
+          sudo systemctl disable --now docker docker.socket containerd || true
+          sudo apt purge -y 'moby-*' docker.io containerd runc || true
+          sudo apt autoremove -y
+          sudo rm -rf /var/lib/docker /var/lib/containerd /var/run/docker.sock
 
       - name: Bootstrap (Linux)
         run: |
