@@ -9,7 +9,7 @@ Managed with [mise](https://mise.jdx.dev/)
 
 ## Setup
 
-Back up existing `~/.bashrc` and `~/.profile` before running.
+Back up existing `~/.bashrc` and `~/.profile` before
 
 ```bash
 sudo apt update && sudo apt install -y curl ca-certificates
@@ -28,7 +28,7 @@ mise bootstrap -y \
 
 ### WSL
 
-`/etc/wsl.conf`
+Edit `/etc/wsl.conf` and restart WSL before
 ```conf
 [boot]
 systemd=true
@@ -39,10 +39,4 @@ mise -E wsl bootstrap -y --save-env \
   --from https://github.com/azure-sketch/dotfiles.git \
   --from-dir ~/.dotfiles \
   --config-dir .config/mise
-```
-
-### Restart Bash
-
-```bash
-exec bash -l
 ```
